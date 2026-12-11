@@ -224,6 +224,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;
 .polaroid.in{opacity:1;transform:rotate(-2.5deg) scale(1)}
 .polaroid .img{aspect-ratio:4/5;background:linear-gradient(135deg,#d8c79d,#bfa972);display:grid;place-items:center;overflow:hidden;filter:sepia(.18) contrast(1.02)}
 .polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid img[hidden]{display:none}
 .polaroid .ph{padding:12px;font-style:italic;font-size:1rem;color:#6a4a2c;text-align:center}
 .polaroid figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--script);font-size:1.5rem;color:var(--ink)}
 .polaroid .rose{position:absolute;width:62px;height:62px}
@@ -349,62 +350,68 @@ const CONFIG = {
   startDate: "2026-10-24",         // para el contador de días (AAAA-MM-DD)
   photo: "foto.jpg",               // su foto sonriendo (misma carpeta que este archivo)
   photoCaption: "tu sonrisa",
+  photo2: "osito.jpg",             // su foto con el osito (misma carpeta)
+  photo2Caption: "tú y tu osito",
   cover: {
-    kicker: "Una carta en ocho noches y una mañana",
+    kicker: "Una carta en nueve noches y una mañana",
     epigraph: "¿O era esta su misión: estar, siquiera un instante, al lado de tu corazón?…",
     cite: "I. Turguénev — epígrafe de <i>Noches blancas</i>, de F. Dostoyevski",
     edition: "trad. Juan Luis Abollado, Galaxia Gutenberg",
-    why: "Elegí esta frase porque abre <i>Noches blancas</i>, una novela que me comentaste que te había gustado… Y pues no sé si esto vaya a ser eterno, pero lo que sí sé es que la vida está hecha de momentos, y estar contigo es uno de los que valoro muchísimo."
+    why: "Elegí esta frase porque abre <i>Noches blancas</i>, una novela que me comentaste que te había gustado… Y pues la vida está hecha de momentos, y estar contigo es uno de los que más valoro."
   }
 };
 
 const CHAPTERS = [
   { kicker:"Noche primera", title:"El inicio", paras:[
-    "Pao... {nick_}. Quería escribirte esto de una forma diferente. Algo que se sintiera tuyo. Y que se sintiera mío también XD",
-    "Todo empezó el 24 de octubre. Me pareció bastante lindo tu forma de actuar. Tierna... y me gustó. Tú dices que desde que me viste algo te llamó la atención. Yo me alegro de que haya sido así.",
+    "Pao... {nick_}. Quería escribirte esto de una forma diferente. Algo que se sintiera tuyo, y que se sintiera mío también XD",
+    "Todo empezó el 24 de octubre, me pareció bastante linda tu forma de actuar, tierna, alegre... y me gustó. Tú dices que desde que me viste algo te llamó la atención y pues, me alegro de que haya sido así.",
     "Desde ese día ha pasado un tiempo. No todo ha sido bueno... pero todo cuenta.",
-    "Por eso esta carta tiene ocho noches y una mañana, como Noches blancas. Cada noche es algo que necesitaba decirte."
+    "Por eso esta carta tiene nueve noches y una mañana, como Noches blancas, porque cada noche es algo que necesitaba decirte."
   ]},
   { kicker:"Noche segunda", title:"Perdón", paras:[
     "Sé que últimamente no hemos pasado los mejores momentos.",
-    "Te dije cosas que no iban. Cosas fuera de lugar. Cosas sensibles que te dolieron. Y eso estuvo mal. Sin excusas.",
-    "Ya te pedí perdón por mensaje... pero siento que lo hice a presión porque fue el mismo día. Así que quiero hacerlo bien aquí. Con calma.",
+    "Te dije cosas que no iban, cosas fuera de lugar, cosas insensibles que te dolieron y eso estuvo mal, no pienso poner excusas.",
+    "Ya te pedí perdón por mensaje... pero siento que lo hice a presión porque fue el mismo día y te hice sentir peor. Así que quiero hacerlo bien aquí, con calma.",
     "Perdón {name}. De verdad."
   ]},
   { kicker:"Noche tercera", title:"Tu espacio", paras:[
-    "También quiero pedirte perdón por presionarte. No te di tu espacio y todos lo necesitamos.",
-    "Lo del saludo... yo pensé que ya me habías visto y por eso no me acerqué. Pude haberme acercado yo y no lo hice. Eso también fue parte mía.",
-    "Voy a tomar cartas en el asunto. Voy a poner más de mi parte."
+    "También quiero pedirte perdón por presionarte, no te di tu espacio y todos lo necesitamos (aunque sinceramente a mí me gustaría más que cuando me sienta así, no me dejen solo xd)",
+    "Lo del saludo... yo pensé que ya me habías visto y por eso no me acerqué, pude haberme acercado yo y no lo hice, eso también fue parte mía.",
+    "Voy a tomar cartas en el asunto y voy a poner más de mi parte (siempre y cuando no te haga sentir incómoda)."
   ]},
   { kicker:"Noche cuarta", title:"Sin comparación", paras:[
-    "Y lo peor... te comparé con otra persona. Te hice sentir que no eras suficiente. Y no es así. Para nada.",
-    "Tú no tienes que compararte con nadie. De verdad. Vas en otra liga XD y nadie más se puede comparar contigo.",
-    "No hay nadie que valore tanto tu compañía como yo. Ni la paz que me das cuando estamos juntos."
+    "Y lo peor... te comparé con otra persona, te hice sentir que no eras suficiente y no es así, para nada.",
+    "Tú no tienes que compararte con nadie, de verdad, tú juegas en otra liga XD y nadie más se puede comparar contigo.",
+    "No hay nadie que valore tanto tu compañía como yo, ni la paz que me das cuando estamos juntos."
   ]},
   { kicker:"Noche quinta", title:"Lo que me gusta", paras:[
-    "Tus ojos. Y cómo me miran cuando te pones tierna. Esa ternura me encanta.",
-    "Tu forma de ser. Tan alegre. Tan contenta. Eso fue lo primero que me llamó la atención. Y sí... tienes una cara hermosa. Pero va mucho más allá de eso.",
-    "Y por eso te digo Piplup jajaja. Das unos brinquitos como de pingüinito. Y en aquella actividad de elegir un Pokémon inicial elegiste a Piplup. Porque era tierno y empezaba con P. Desde ahí... {nick}."
+    "Tus ojos y el cómo me miran cuando te pones tierna, esa ternura me encanta.",
+    "Tu forma de ser, tan alegre, tan contenta, eso fue lo primero que me llamó la atención y sí... tienes una cara hermosa, pero va mucho más allá de eso.",
+    "Y por eso te digo Piplup jajaja, por tu personalidad, y porque a veces das unos brinquitos como de pingüinito, y en aquella actividad de elegir un Pokémon inicial elegiste a Piplup, porque era tierno y empezaba con P, igual que alguien que conozco (tú). Desde ahí... {nick_}."
   ]},
   { kicker:"Noche sexta", title:"Lo que nos complementa", paras:[
-    "Eres súper alegre. Dinámica. Organizada. Mucho más ordenada que yo que soy un desmadre completo XD",
+    "Eres súper alegre, dinámica, organizada y mucho más ordenada que yo que soy un desmadre completo XD",
     "Y dormilona jajaja.",
-    "Tú eres súper positiva y yo soy súper negativo. Yo trato de ser realista y racional... y siento que así nos complementamos.",
-    "Y la forma en que me tratas. Eso me encanta de ti."
+    "Tú eres súper positiva y yo a veces soy súper negativo (o incluso viceversa), yo trato de ser realista y racional... y siento que así nos complementamos.",
+    "Y la forma en que me tratas, eso me encanta de ti."
   ]},
   { kicker:"Noche séptima", title:"Tu sonrisa", extra:"photo", paras:[
-    "Sé que las fotos no son lo tuyo. Y que aquella sesión no te terminó de convencer.",
-    "Aun así esta es la foto donde sales sonriendo de verdad. Y es la que más me gusta."
+    "Sé que las fotos no son lo tuyo, y que aquella sesión no te terminó de convencer.",
+    "Aun así esta es la foto donde sales sonriendo de verdad, y es la que más me gusta, por eso mismo."
   ]},
-  { kicker:"Noche octava", title:"Lo que aún no tenemos", extra:"frame", paras:[
-    "Nos estamos conociendo... y aun así no tenemos una sola foto juntos.",
-    "Me gustaría que la primera sea pronto. A tu ritmo. Como tú quieras."
+  { kicker:"Noche octava", title:"El osito", extra:"photo2", paras:[
+    "Me acuerdo de tu cumpleaños, cuando te lo celebramos, la verdad no sabía qué regalarte xd y ahí vi lo mucho que te gustó el osito.",
+    "Me gustó tanto que te gustara lo que decidí regalarte, y me encanta la foto donde sales con él."
+  ]},
+  { kicker:"Noche novena", title:"Lo que aún no tenemos", extra:"frame", paras:[
+    "Nos estamos conociendo... y aun así no tenemos una sola foto juntos :(",
+    "Me gustaría que la primera sea pronto, a tu ritmo y como tú quieras."
   ]},
   { kicker:"La mañana", title:"", extra:"sign", paras:[
     "Ya amaneció... y quería que supieras todo esto.",
-    "Gracias por darme tu tiempo... y por la paz que me das.",
+    "Gracias por darme tu tiempo... y por la paz que me das",
     "Espero que disfrutes este obsequio que llevo un buen rato planeando.",
-    "Si tú quieres... sigamos conociéndonos."
+    "❤️❤️❤️"
   ]}
 ];
 
@@ -572,10 +579,13 @@ mkPage(paperFront(`<p class="small">${C.kicker}</p>
 CHAPTERS.forEach((ch, i) => {
   let html = `<p class="kicker" style="text-align:center">${ch.kicker}</p>` + (ch.title ? `<h3 class="ctitle">${ch.title}</h3>` : '<div style="height:8px"></div>') + '<hr class="sep">';
   html += ch.paras.map(t => `<p class="tw" data-text="${fill(t).replace(/"/g,'&quot;')}"></p>`).join('');
-  if(ch.extra === 'photo') html += `<div class="extra"><button class="ask" data-act="photo">toca si quieres verla</button>
+  if(ch.extra === 'photo' || ch.extra === 'photo2'){
+    const two = ch.extra === 'photo2', src = two ? CONFIG.photo2 : CONFIG.photo, cap2 = two ? CONFIG.photo2Caption : CONFIG.photoCaption;
+    html += `<div class="extra"><button class="ask" data-act="photo">toca si quieres verla</button>
       <figure class="polaroid" hidden style="margin-left:auto;margin-right:auto"><span class="rose a">${roseSVG()}</span><span class="leaf a"></span>
-        <div class="img"><img alt="Su sonrisa" src="${CONFIG.photo}"><div class="ph" hidden>Aquí va tu foto.<br>Guárdala como <b>${CONFIG.photo}</b> junto a este archivo.</div></div>
-        <figcaption>${CONFIG.photoCaption}</figcaption><span class="rose b">${roseSVG()}</span><span class="leaf b"></span></figure></div>`;
+        <div class="img"><img alt="${cap2}" src="${src}"><div class="ph" hidden>Aquí va tu foto.<br>Guárdala como <b>${src}</b> junto a este archivo.</div></div>
+        <figcaption>${cap2}</figcaption><span class="rose b">${roseSVG()}</span><span class="leaf b"></span></figure></div>`;
+  }
   if(ch.extra === 'frame') html += `<div class="extra"><div class="emptyframe" data-act="frame"><div class="in"><div><b>Nuestra primera foto</b><small>todavía no existe</small></div></div></div>
       <p class="tinynote" id="frameNote"></p></div>`;
   if(ch.extra === 'sign') html += `<div class="extra"><p class="sign">${CONFIG.sign}</p><p class="fin">— Fin —</p><button class="again" data-act="again">volver a leer</button></div>`;
@@ -586,15 +596,14 @@ const N = pages.length;
 // la tinta: cada letra es un <span> que se "escribe" sola
 pages.forEach(pg => pg.querySelectorAll('p.tw').forEach((p, k) => {
   const t = p.dataset.text; p.textContent = ''; p._c = []; if(k === 0) p.classList.add('first');
-  [...t].forEach((ch, j) => {
+  (window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('es',{granularity:'grapheme'}).segment(t)].map(x => x.segment) : [...t]).forEach((ch, j) => {
     if(ch === ' '){ p.appendChild(document.createTextNode(' ')); return; }
     const s = document.createElement('span'); s.className = 'c' + (k === 0 && j === 0 ? ' drop' : ''); s.textContent = ch;
     p.appendChild(s); p._c.push(s);
   });
 }));
 
-const img = book.querySelector('.polaroid img');
-if(img) img.addEventListener('error', () => { img.hidden = true; book.querySelector('.polaroid .ph').hidden = false; });
+book.querySelectorAll('.polaroid img').forEach(im => im.addEventListener('error', () => { im.hidden = true; im.parentNode.querySelector('.ph').hidden = false; }));
 const dots = $('#dots'); for(let i = 1; i < N; i++) dots.appendChild(document.createElement('i'));
 
 let cur = 0, token = 0;
@@ -666,7 +675,7 @@ book.addEventListener('click', e => {
   const act = t.dataset.act;
   if(act === 'open') go(1);
   if(act === 'photo'){
-    const pol = book.querySelector('.polaroid'); t.style.display = 'none'; pol.hidden = false;
+    const pol = t.closest('.extra').querySelector('.polaroid'); t.style.display = 'none'; pol.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => pol.classList.add('in'))); addPetals(22);
     setTimeout(() => pol.scrollIntoView({behavior:'smooth', block:'center'}), 300);
   }
